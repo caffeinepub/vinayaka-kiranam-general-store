@@ -1,17 +1,20 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 3,
+  "projectStateVersion": 7,
   "summary": "Online delivery app for 'Vinayaka Kiranam & General Store' — a grocery/retail delivery platform with customer, delivery partner, and vendor/admin panels featuring real-time tracking, COD payments in INR, GPS navigation, earnings dashboard, menu management, push notifications, scheduled delivery, and ratings/reviews.",
   "architectural_notes": [
     "Multi-role app: Customer, Delivery Partner, and Vendor/Admin panels",
     "Store name: Vinayaka Kiranam & General Store",
     "Payment: COD only, all prices in INR",
     "Customer auth: Mobile phone OTP login",
-    "Admin auth: Email and mobile number login"
+    "Admin auth: Email and mobile number login",
+    "Default admin credentials: Name: Naveen Puli, Email: manishadasari280@gmail.com",
+    "Admin panel and admin management features must be visible/accessible to admin users only"
   ],
-  "known_issues": [],
+  "known_issues": [
+    "Admin panel not opening — fix in progress"
+  ],
   "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Store logo for 'Vinayaka Kiranam & General Store' — a vibrant emblem with a stylized grain/wheat motif and the store initials 'VK', in saffron-orange and green on a warm cream background (store-logo.dim_256x256.png)\n- Hero banner image for the customer home screen — a colorful flat-illustration of fresh Indian grocery items (vegetables, spices, grains, dairy) arranged on a wooden surface with warm saffron tones (hero-banner.dim_1200x400.png)\n- Delivery partner illustration — a friendly cartoon delivery person on a scooter carrying a grocery bag, in saffron and green brand colors (delivery-partner.dim_400x400.png)",
   "existing_features": [
     {
       "id": "feature-design-a-warm-vibrant-visual-theme-inspired-by-indian-grocery-kirana-stores-saffron-orange-and-deep-green-as-primary-brand-colors-clean-card-based-layouts-bold-hindi-english-dual-typography-and-consistent-use-of-the-store-name-vinayaka-kiranam-general-store-throughout-the-ui-apply-this-theme-consistently-across-all-panels-customer-delivery-partner-admin",
@@ -108,6 +111,38 @@
         "REQ-12"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-fix-the-admin-login-flow-so-that-the-admin-panel-is-accessible-on-the-login-page-when-the-user-selects-the-admin-role-tab-show-an-email-input-field-on-submit-call-the-backend-isadmin-check-with-the-entered-email-if-the-email-matches-a-stored-admin-account-grant-access-to-the-admin-panel-if-not-display-a-clear-access-denied-you-are-not-an-authorized-admin-error-message",
+      "title": "Fix the admin login flow so that the admin panel is accessible. On the login page, when the user selects the 'Admin' role tab, show an email input field. On submit, call the backend isAdmin check with the entered email. If the email matches a stored admin account, grant access to the admin panel. If not, display a clear 'Access denied — you are not an authorized admin' error message.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-admin-panel-ensure-the-product-management-section-productmanagement-tsx-fully-supports-1-viewing-a-price-listing-of-all-products-with-current-price-in-and-stock-status-2-updating-product-price-and-stock-quantity-stock-count-field-per-product-3-toggling-product-availability-in-stock-out-of-stock-4-adding-new-products-with-all-fields-including-a-stock-quantity-field-5-removing-products-the-backend-product-type-must-include-a-stockquantity-field-nat-all-product-crud-operations-must-be-accessible-only-to-authenticated-admins",
+      "title": "In the Admin panel, ensure the Product Management section (ProductManagement.tsx) fully supports: (1) viewing a price listing of all products with current price in ₹ and stock status; (2) updating product price and stock quantity (stock count field per product); (3) toggling product availability (in-stock / out-of-stock); (4) adding new products with all fields including a stock quantity field; (5) removing products. The backend Product type must include a stockQuantity field (Nat). All product CRUD operations must be accessible only to authenticated admins.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-manage-admins-section-inside-the-admin-panel-visible-only-to-logged-in-admins-this-section-lists-all-current-admin-accounts-name-email-it-provides-a-form-to-add-a-new-admin-by-entering-their-name-and-email-it-allows-removing-an-existing-admin-by-clicking-a-remove-button-next-to-their-entry-the-section-must-not-be-visible-or-accessible-to-non-admin-users",
+      "title": "Add an 'Manage Admins' section inside the Admin panel (visible only to logged-in admins). This section lists all current admin accounts (name, email). It provides a form to add a new admin by entering their name and email. It allows removing an existing admin by clicking a remove button next to their entry. The section must not be visible or accessible to non-admin users.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-admin-panel-s-product-form-productform-tsx-replace-the-plain-image-url-text-input-with-an-enhanced-image-input-that-supports-three-methods-1-entering-an-image-url-manually-2-uploading-an-image-file-from-the-device-file-picker-accepting-image-and-3-capturing-a-photo-directly-using-the-device-camera-using-the-html-input-capture-environment-attribute-when-a-file-is-selected-or-captured-encode-it-as-a-base64-data-url-and-store-it-as-the-product-s-image-value-show-a-live-preview-thumbnail-of-the-selected-captured-image-below-the-input-the-existing-image-url-field-behavior-must-remain-intact-as-a-fallback-option",
+      "title": "In the Admin panel's Product Form (ProductForm.tsx), replace the plain image URL text input with an enhanced image input that supports three methods: (1) entering an image URL manually, (2) uploading an image file from the device (file picker accepting image/*), and (3) capturing a photo directly using the device camera (using the HTML input capture='environment' attribute). When a file is selected or captured, encode it as a base64 data URL and store it as the product's image value. Show a live preview thumbnail of the selected/captured image below the input. The existing image URL field behavior must remain intact as a fallback option.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -192,6 +227,26 @@
     {
       "id": "AR-14",
       "summary": "Shared: Ratings and reviews system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Admin panel: Price listing, stock management, add/remove items, admin-only visibility; default admin: Naveen Puli (manishadasari280@gmail.com); manage admins feature accessible only to admins",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Store a list of admin accounts in the backend. Seed the initial admin with name 'Naveen Puli' and email 'manishadasari280@gmail.com'. Each admin record must include: id, name, email, and a createdAt timestamp. Expose backend methods: getAdmins (returns all admins, admin-only), addAdmin (name, email), removeAdmin (by id), and isAdmin (checks if a given email belongs to an admin).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Admin product listing: Add image upload option and camera capture support when adding/editing products",
       "reqIds": [],
       "status": "pending"
     }

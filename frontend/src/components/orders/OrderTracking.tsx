@@ -61,7 +61,7 @@ export default function OrderTracking({ orderId, onNavigate }: OrderTrackingProp
         <div className="flex justify-between items-center">
           <div>
             <p className="text-sm text-muted-foreground">Total Amount</p>
-            <p className="text-lg font-bold text-saffron">{formatPrice(order.totalAmount.amount)}</p>
+            <p className="text-lg font-bold text-primary">{formatPrice(order.totalAmount.amount)}</p>
           </div>
           <div className="text-right">
             <p className="text-sm text-muted-foreground">Payment</p>
@@ -81,11 +81,10 @@ export default function OrderTracking({ orderId, onNavigate }: OrderTrackingProp
 
       {/* Review Prompt for Delivered Orders */}
       {order.status === OrderStatus.delivered && (
-        <div className="bg-saffron-light rounded-xl p-4 text-center">
+        <div className="bg-primary/10 rounded-xl p-4 text-center">
           <p className="text-sm font-semibold text-foreground mb-2">How was your experience?</p>
           <Button
             onClick={() => setShowReview(true)}
-            className="bg-saffron hover:bg-saffron-dark text-white"
             size="sm"
           >
             Rate & Review

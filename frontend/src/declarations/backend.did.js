@@ -24,6 +24,13 @@ export const UserRole = IDL.Variant({
   'user' : IDL.Null,
   'guest' : IDL.Null,
 });
+export const Time = IDL.Int;
+export const Admin = IDL.Record({
+  'id' : IDL.Nat,
+  'name' : IDL.Text,
+  'createdAt' : Time,
+  'email' : IDL.Text,
+});
 export const OrderStatus = IDL.Variant({
   'pending' : IDL.Null,
   'outForDelivery' : IDL.Null,
@@ -39,6 +46,18 @@ export const Order = IDL.Record({
   'customerId' : IDL.Principal,
   'deliveryPartnerId' : IDL.Text,
 });
+export const Product = IDL.Record({
+  'id' : IDL.Text,
+  'categories' : IDL.Vec(IDL.Text),
+  'weight' : IDL.Float64,
+  'stockQuantity' : IDL.Nat,
+  'priceAmount' : IDL.Nat,
+  'name' : IDL.Text,
+  'weightUnit' : IDL.Text,
+  'available' : IDL.Bool,
+  'imageUrl' : IDL.Text,
+  'priceCurrency' : IDL.Text,
+});
 export const UserProfile = IDL.Record({
   'name' : IDL.Text,
   'role' : IDL.Text,
@@ -50,17 +69,6 @@ export const DeliveryPartner = IDL.Record({
   'name' : IDL.Text,
   'mobileNumber' : IDL.Text,
   'available' : IDL.Bool,
-});
-export const Product = IDL.Record({
-  'id' : IDL.Text,
-  'categories' : IDL.Vec(IDL.Text),
-  'weight' : IDL.Float64,
-  'priceAmount' : IDL.Nat,
-  'name' : IDL.Text,
-  'weightUnit' : IDL.Text,
-  'available' : IDL.Bool,
-  'imageUrl' : IDL.Text,
-  'priceCurrency' : IDL.Text,
 });
 
 export const idlService = IDL.Service({
@@ -91,6 +99,7 @@ export const idlService = IDL.Service({
     ),
   '_caffeineStorageUpdateGatewayPrincipals' : IDL.Func([], [], []),
   '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
+  'addAdmin' : IDL.Func([IDL.Text, IDL.Text], [], []),
   'addDeliveryPartner' : IDL.Func([IDL.Text, IDL.Text], [IDL.Text], []),
   'addNewProduct' : IDL.Func(
       [
@@ -102,6 +111,7 @@ export const idlService = IDL.Service({
         IDL.Bool,
         IDL.Float64,
         IDL.Text,
+        IDL.Nat,
       ],
       [IDL.Text],
       [],
@@ -109,7 +119,9 @@ export const idlService = IDL.Service({
   'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
   'createOrder' : IDL.Func([IDL.Text, IDL.Nat], [IDL.Text], []),
   'deleteProduct' : IDL.Func([IDL.Text], [], []),
+  'getAdmins' : IDL.Func([], [IDL.Opt(IDL.Vec(Admin))], ['query']),
   'getAllOrders' : IDL.Func([], [IDL.Vec(Order)], ['query']),
+  'getAllProductsForManagement' : IDL.Func([], [IDL.Vec(Product)], []),
   'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
   'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
   'getDeliveryPartners' : IDL.Func([], [IDL.Vec(DeliveryPartner)], ['query']),
@@ -123,9 +135,12 @@ export const idlService = IDL.Service({
       [IDL.Opt(UserProfile)],
       ['query'],
     ),
+  'isAdmin' : IDL.Func([IDL.Text], [IDL.Bool], []),
   'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
+  'removeAdmin' : IDL.Func([IDL.Nat], [], []),
   'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
   'setDeliveryPartnerAvailability' : IDL.Func([IDL.Text, IDL.Bool], [], []),
+  'toggleProductAvailability' : IDL.Func([IDL.Text, IDL.Bool], [], []),
   'updateOrderStatus' : IDL.Func([IDL.Text, OrderStatus], [], []),
   'updateProduct' : IDL.Func(
       [
@@ -138,10 +153,12 @@ export const idlService = IDL.Service({
         IDL.Bool,
         IDL.Float64,
         IDL.Text,
+        IDL.Nat,
       ],
       [],
       [],
     ),
+  'updateProductStock' : IDL.Func([IDL.Text, IDL.Nat], [], []),
 });
 
 export const idlInitArgs = [];
@@ -163,6 +180,13 @@ export const idlFactory = ({ IDL }) => {
     'user' : IDL.Null,
     'guest' : IDL.Null,
   });
+  const Time = IDL.Int;
+  const Admin = IDL.Record({
+    'id' : IDL.Nat,
+    'name' : IDL.Text,
+    'createdAt' : Time,
+    'email' : IDL.Text,
+  });
   const OrderStatus = IDL.Variant({
     'pending' : IDL.Null,
     'outForDelivery' : IDL.Null,
@@ -178,6 +202,18 @@ export const idlFactory = ({ IDL }) => {
     'customerId' : IDL.Principal,
     'deliveryPartnerId' : IDL.Text,
   });
+  const Product = IDL.Record({
+    'id' : IDL.Text,
+    'categories' : IDL.Vec(IDL.Text),
+    'weight' : IDL.Float64,
+    'stockQuantity' : IDL.Nat,
+    'priceAmount' : IDL.Nat,
+    'name' : IDL.Text,
+    'weightUnit' : IDL.Text,
+    'available' : IDL.Bool,
+    'imageUrl' : IDL.Text,
+    'priceCurrency' : IDL.Text,
+  });
   const UserProfile = IDL.Record({
     'name' : IDL.Text,
     'role' : IDL.Text,
@@ -189,17 +225,6 @@ export const idlFactory = ({ IDL }) => {
     'name' : IDL.Text,
     'mobileNumber' : IDL.Text,
     'available' : IDL.Bool,
-  });
-  const Product = IDL.Record({
-    'id' : IDL.Text,
-    'categories' : IDL.Vec(IDL.Text),
-    'weight' : IDL.Float64,
-    'priceAmount' : IDL.Nat,
-    'name' : IDL.Text,
-    'weightUnit' : IDL.Text,
-    'available' : IDL.Bool,
-    'imageUrl' : IDL.Text,
-    'priceCurrency' : IDL.Text,
   });
   
   return IDL.Service({
@@ -230,6 +255,7 @@ export const idlFactory = ({ IDL }) => {
       ),
     '_caffeineStorageUpdateGatewayPrincipals' : IDL.Func([], [], []),
     '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
+    'addAdmin' : IDL.Func([IDL.Text, IDL.Text], [], []),
     'addDeliveryPartner' : IDL.Func([IDL.Text, IDL.Text], [IDL.Text], []),
     'addNewProduct' : IDL.Func(
         [
@@ -241,6 +267,7 @@ export const idlFactory = ({ IDL }) => {
           IDL.Bool,
           IDL.Float64,
           IDL.Text,
+          IDL.Nat,
         ],
         [IDL.Text],
         [],
@@ -248,7 +275,9 @@ export const idlFactory = ({ IDL }) => {
     'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
     'createOrder' : IDL.Func([IDL.Text, IDL.Nat], [IDL.Text], []),
     'deleteProduct' : IDL.Func([IDL.Text], [], []),
+    'getAdmins' : IDL.Func([], [IDL.Opt(IDL.Vec(Admin))], ['query']),
     'getAllOrders' : IDL.Func([], [IDL.Vec(Order)], ['query']),
+    'getAllProductsForManagement' : IDL.Func([], [IDL.Vec(Product)], []),
     'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
     'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
     'getDeliveryPartners' : IDL.Func([], [IDL.Vec(DeliveryPartner)], ['query']),
@@ -262,9 +291,12 @@ export const idlFactory = ({ IDL }) => {
         [IDL.Opt(UserProfile)],
         ['query'],
       ),
+    'isAdmin' : IDL.Func([IDL.Text], [IDL.Bool], []),
     'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
+    'removeAdmin' : IDL.Func([IDL.Nat], [], []),
     'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
     'setDeliveryPartnerAvailability' : IDL.Func([IDL.Text, IDL.Bool], [], []),
+    'toggleProductAvailability' : IDL.Func([IDL.Text, IDL.Bool], [], []),
     'updateOrderStatus' : IDL.Func([IDL.Text, OrderStatus], [], []),
     'updateProduct' : IDL.Func(
         [
@@ -277,10 +309,12 @@ export const idlFactory = ({ IDL }) => {
           IDL.Bool,
           IDL.Float64,
           IDL.Text,
+          IDL.Nat,
         ],
         [],
         [],
       ),
+    'updateProductStock' : IDL.Func([IDL.Text, IDL.Nat], [], []),
   });
 };
 

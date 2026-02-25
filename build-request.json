@@ -1,272 +1,46 @@
 {
   "kind": "build_request",
-  "title": "Vinayaka Kiranam & General Store — Online Delivery App",
-  "projectName": "Vinayaka Kiranam",
+  "title": "Add image upload and camera capture to product listing",
+  "projectName": "Vinayaka Kiranam & General Store",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-1",
-      "text": "Design a warm, vibrant visual theme inspired by Indian grocery/kirana stores: saffron-orange and deep green as primary brand colors, clean card-based layouts, bold Hindi/English dual typography, and consistent use of the store name 'Vinayaka Kiranam & General Store' throughout the UI. Apply this theme consistently across all panels (customer, delivery partner, admin).",
+      "id": "REQ-17",
+      "text": "In the Admin panel's Product Form (ProductForm.tsx), replace the plain image URL text input with an enhanced image input that supports three methods: (1) entering an image URL manually, (2) uploading an image file from the device (file picker accepting image/*), and (3) capturing a photo directly using the device camera (using the HTML input capture='environment' attribute). When a file is selected or captured, encode it as a base64 data URL and store it as the product's image value. Show a live preview thumbnail of the selected/captured image below the input. The existing image URL field behavior must remain intact as a fallback option.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-latest"
         ],
         "quotes": [
-          "write a program to create a online delivery app for retail store name as Vinayaka kiranam & general store"
+          "add the image option and camera in product listing"
         ]
       },
       "acceptanceCriteria": [
-        "All screens use the saffron-orange and deep green color palette",
-        "Store name 'Vinayaka Kiranam & General Store' appears on the home/splash screen",
-        "Typography is readable and consistent across all panels",
-        "Card-based layout is used for product listing and order cards"
-      ]
-    },
-    {
-      "id": "REQ-2",
-      "text": "Implement a customer registration and login flow using mobile phone number and OTP verification. Store customer profiles (name, phone number, saved delivery addresses) in the backend. After login, customers land on the home/browsing screen.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Customer login with mobile phone"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Customer can enter their mobile number and receive a simulated OTP",
-        "On successful OTP entry, customer is authenticated and their session is persisted",
-        "Customer profile (name, phone, addresses) is stored in the backend",
-        "Unauthenticated users are redirected to the login screen"
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "text": "Build a product catalog browser for customers. Products are organized by category (e.g., Grains, Dairy, Snacks, Beverages, Personal Care). Each product card shows name, image, price in Indian Rupees (₹), unit (e.g., 500g, 1L), and an 'Add to Cart' button. Include a search bar and filters for category, price range, and availability.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Easy menu browsing and search: Filter by cuisine, price, ratings, or dietary needs; add items to cart with real-time cost updates"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Products are displayed in a grid/list with category grouping",
-        "Search bar filters products by name in real time",
-        "Price filter limits visible products to the selected range",
-        "All prices are displayed in Indian Rupees (₹)",
-        "Products can be searched and filtered simultaneously"
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "text": "Implement a shopping cart where customers can add/remove products and adjust quantities. The cart shows itemized totals, subtotal, delivery fee, and grand total — all in INR (₹). Cart state updates in real time as items are modified.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "add items to cart with real-time cost updates",
-          "Prices shown in Indian currency"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Cart shows each item with name, quantity, unit price, and line total in ₹",
-        "Subtotal, delivery fee, and grand total update immediately on any cart change",
-        "Items can be incremented, decremented, or removed from the cart",
-        "Cart persists for the logged-in customer during the session"
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "text": "Implement a checkout flow supporting Cash on Delivery (COD) as the payment method. Allow customers to select or add a delivery address, choose between immediate or scheduled delivery (date/time picker for future slots), and confirm the order. On confirmation, create an order record in the backend with status 'Pending'.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "payment options: COD",
-          "Scheduled delivery: Book orders for future dates/times"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Checkout screen shows order summary, delivery address, payment method (COD), and delivery time options",
-        "Customer can pick a future date and time for scheduled delivery",
-        "Order is created in the backend with all items, total in ₹, delivery address, scheduled time, and status 'Pending'",
-        "Customer receives a visual confirmation with an order ID after placing the order"
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "text": "Build a real-time order tracking screen for customers. After placing an order, customers can view the order's current status (Pending → Confirmed → Preparing → Out for Delivery → Delivered). Display each status transition with a timestamp. Show a simulated map/route view indicating the delivery partner's progress.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Real-time order tracking: Users see live updates on order status, preparation, and delivery progress via GPS maps"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Order tracking screen shows all status stages with the current stage highlighted",
-        "Each status change is stored with a timestamp in the backend",
-        "A visual progress indicator (step tracker or timeline) reflects the current order stage",
-        "Simulated map/route UI shows delivery path from store to customer address",
-        "Customers can access tracking from their order history"
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "text": "Implement a ratings and reviews system where customers can rate a completed order (1–5 stars) and leave a text review for the store and/or the delivery partner. Display aggregate ratings on the store home page and on each delivery partner's profile.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Ratings and reviews: Feedback system to build trust"
-        ]
-      },
-      "acceptanceCriteria": [
-        "After an order reaches 'Delivered' status, a review prompt appears for the customer",
-        "Customer can submit a 1–5 star rating and optional text comment",
-        "Reviews are stored in the backend linked to the order, customer, and delivery partner",
-        "Average store rating is shown on the customer home screen",
-        "Each delivery partner's profile shows their average rating"
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "text": "Create a Delivery Partner panel with its own login (mobile number + OTP). The panel includes: (1) an availability toggle (Online/Offline) that controls whether new orders are assigned to them; (2) an active order view showing the customer's address and a simulated GPS navigation/route display; (3) order status update buttons (Accept → Picked Up → Delivered).",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "GPS navigation: Optimized routes to customer locations",
-          "Availability toggle: Set online/offline status to manage workload"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Delivery partner logs in with mobile number and OTP",
-        "Availability toggle switches partner status between Online and Offline in the backend",
-        "Active order shows customer address and simulated route on a map-like UI",
-        "Partner can update order status through Accept → Picked Up → Delivered flow",
-        "Status updates are immediately reflected in the customer's order tracking screen"
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "text": "Build a delivery partner earnings dashboard showing: total earnings today, this week, and all-time; number of completed orders per period; per-order breakdown (order ID, date, amount earned). All amounts displayed in ₹.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Earnings dashboard: Track daily/weekly income, tips, bonuses, and completed orders"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Dashboard displays today's earnings, this week's earnings, and total lifetime earnings in ₹",
-        "Completed order count is shown for each period",
-        "A list of recent completed orders shows order ID, date, and earnings",
-        "Earnings data is fetched from the backend based on the logged-in partner's order history"
-      ]
-    },
-    {
-      "id": "REQ-10",
-      "text": "Implement a Vendor/Admin panel with login via email address and/or mobile number. The admin can: manage the product catalog (add, edit, delete products — name, category, price in ₹, unit, image URL, availability toggle); view and manage incoming orders (see new orders, update prep time estimate, assign to a delivery partner, update order status); and view a simple dashboard with today's order count and revenue in ₹.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Menu management: Update items, prices, images, and availability in real-time",
-          "Order notifications: Instant alerts for new orders, with prep time estimates",
-          "login with email and mobile number of admin"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Admin logs in with email or mobile number (password-based or OTP)",
-        "Product management screen allows adding, editing, and deleting products with all fields including price in ₹",
-        "Product availability can be toggled on/off per item",
-        "Admin order screen shows new/active orders with customer name, items, total, and delivery address",
-        "Admin can set a prep time estimate and assign a delivery partner to each order",
-        "Dashboard shows today's total orders and revenue in ₹"
-      ]
-    },
-    {
-      "id": "REQ-11",
-      "text": "Implement an app settings screen in the Admin panel for store branding: admin can edit the store display name (default: 'Vinayaka Kiranam & General Store'), upload or set a store logo URL, and update a store tagline. These settings are stored in the backend and reflected on the customer-facing home screen.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "app management: logo creation, App name editing feature"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Admin settings screen has editable fields for store name, logo URL, and tagline",
-        "Saved changes are persisted in the backend",
-        "The customer home screen reads store name, logo, and tagline from the backend and displays them dynamically",
-        "Default store name is 'Vinayaka Kiranam & General Store'"
-      ]
-    },
-    {
-      "id": "REQ-12",
-      "text": "Implement an in-app notification/banner system (simulated push notifications) that displays alerts to customers for: order status updates (confirmed, out for delivery, delivered), promotional banners/discounts set by the admin, and order delay notices. Notifications appear as an in-app notification bell with an unread count badge.",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Push notifications: Updates on discounts, delays, or promotions"
-        ]
-      },
-      "acceptanceCriteria": [
-        "A notification bell icon with an unread badge is visible in the customer header",
-        "Clicking the bell shows a list of recent notifications with timestamp",
-        "Order status changes trigger a new notification entry for the customer",
-        "Admin can create a promotional notification/banner message from the admin panel",
-        "Notifications are stored in the backend per customer"
+        "The product add/edit form shows three image input options: URL input, file upload button, and camera capture button",
+        "Clicking the file upload button opens the device file picker filtered to image files only",
+        "Clicking the camera button opens the device camera (via input with capture='environment')",
+        "A captured or uploaded image is shown as a thumbnail preview before saving",
+        "The captured/uploaded image is stored as a base64 data URL and displayed correctly in the product card and product listing table",
+        "Manual URL entry still works as before",
+        "The image preview updates immediately when a new file is selected or captured",
+        "The feature works on both desktop (file upload) and mobile (camera capture + file upload)"
       ]
     }
   ],
   "constraints": [
-    "All monetary values must be displayed in Indian Rupees (₹) throughout the app",
-    "The default store name 'Vinayaka Kiranam & General Store' must be preserved as the default and not hardcoded where it can be overridden by admin settings",
-    "GPS and real-time location tracking must be simulated (no actual GPS API integration) given platform constraints",
-    "Payment is COD only — no third-party payment gateway integration",
-    "Push notifications must be simulated in-app (no external push notification service)"
+    "Do not modify any files under frontend/src/hooks/ or frontend/src/components/ui/",
+    "Image data must be stored as base64 data URLs in the existing product imageUrl field — no new backend fields required",
+    "Keep the existing manual URL input option available alongside the new upload/camera options"
   ],
   "nonGoals": [
-    "Real GPS/geolocation API integration",
-    "SMS OTP via external provider (Twilio, etc.) — simulate OTP flow",
-    "Third-party payment gateways (Razorpay, Stripe, UPI)",
-    "Multi-store or multi-vendor marketplace functionality",
-    "Native mobile app (iOS/Android)",
-    "Real-time WebSocket communication",
-    "Email notification service integration"
+    "Server-side image storage or cloud image hosting",
+    "Image compression or resizing on the backend",
+    "Adding camera/upload support to the customer-facing product catalog (read-only)",
+    "Changing the backend Product type or data model"
   ],
   "imageRequirements": {
-    "required": [
-      "Store logo for 'Vinayaka Kiranam & General Store' — a vibrant emblem with a stylized grain/wheat motif and the store initials 'VK', in saffron-orange and green on a warm cream background (store-logo.dim_256x256.png)",
-      "Hero banner image for the customer home screen — a colorful flat-illustration of fresh Indian grocery items (vegetables, spices, grains, dairy) arranged on a wooden surface with warm saffron tones (hero-banner.dim_1200x400.png)",
-      "Delivery partner illustration — a friendly cartoon delivery person on a scooter carrying a grocery bag, in saffron and green brand colors (delivery-partner.dim_400x400.png)"
-    ],
+    "required": [],
     "edits": []
   }
 }

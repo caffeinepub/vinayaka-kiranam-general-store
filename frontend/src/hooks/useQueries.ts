@@ -1,9 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useActor } from './useActor';
-import type { UserProfile, Product, Order, OrderStatus, DeliveryPartner } from '../backend';
+import type { Product, UserProfile, Order, OrderStatus, DeliveryPartner, Admin } from '../backend';
 
 // ── User Profile ──────────────────────────────────────────────────────────────
-
 export function useGetCallerUserProfile() {
   const { actor, isFetching: actorFetching } = useActor();
 
@@ -39,38 +38,9 @@ export function useSaveCallerUserProfile() {
   });
 }
 
-export function useIsCallerAdmin() {
-  const { actor, isFetching: actorFetching } = useActor();
-
-  return useQuery<boolean>({
-    queryKey: ['isCallerAdmin'],
-    queryFn: async () => {
-      if (!actor) return false;
-      return actor.isCallerAdmin();
-    },
-    enabled: !!actor && !actorFetching,
-    staleTime: 30_000,
-  });
-}
-
-export function useGetCallerUserRole() {
-  const { actor, isFetching: actorFetching } = useActor();
-
-  return useQuery({
-    queryKey: ['callerUserRole'],
-    queryFn: async () => {
-      if (!actor) return 'guest';
-      return actor.getCallerUserRole();
-    },
-    enabled: !!actor && !actorFetching,
-    staleTime: 30_000,
-  });
-}
-
-// ── Products ──────────────────────────────────────────────────────────────────
-
+// ── Products (Public) ─────────────────────────────────────────────────────────
 export function useGetProducts() {
-  const { actor, isFetching: actorFetching } = useActor();
+  const { actor, isFetching } = useActor();
 
   return useQuery<Product[]>({
     queryKey: ['products'],
@@ -78,26 +48,39 @@ export function useGetProducts() {
       if (!actor) return [];
       return actor.getProducts();
     },
-    enabled: !!actor && !actorFetching,
-    staleTime: 60_000,
+    enabled: !!actor && !isFetching,
   });
 }
 
-export function useGetPriceFilterRange() {
-  const { actor, isFetching: actorFetching } = useActor();
+export function useGetProduct(id: string) {
+  const { actor, isFetching } = useActor();
 
-  return useQuery<[bigint, bigint]>({
-    queryKey: ['priceFilterRange'],
+  return useQuery<Order | null>({
+    queryKey: ['order', id],
     queryFn: async () => {
-      if (!actor) return [BigInt(0), BigInt(1000)];
-      return actor.getPriceFilterRange();
+      if (!actor) return null;
+      return actor.getOrder(id);
     },
-    enabled: !!actor && !actorFetching,
-    staleTime: 60_000,
+    enabled: !!actor && !isFetching && !!id,
+    refetchInterval: 10_000,
   });
 }
 
-export function useAddProduct() {
+// ── Products (Admin Management) ───────────────────────────────────────────────
+export function useGetAllProductsForManagement() {
+  const { actor, isFetching } = useActor();
+
+  return useQuery<Product[]>({
+    queryKey: ['adminProducts'],
+    queryFn: async () => {
+      if (!actor) return [];
+      return actor.getAllProductsForManagement();
+    },
+    enabled: !!actor && !isFetching,
+  });
+}
+
+export function useAddNewProduct() {
   const { actor } = useActor();
   const queryClient = useQueryClient();
 
@@ -111,6 +94,7 @@ export function useAddProduct() {
       available: boolean;
       weight: number;
       weightUnit: string;
+      stockQuantity: bigint;
     }) => {
       if (!actor) throw new Error('Actor not available');
       return actor.addNewProduct(
@@ -121,12 +105,13 @@ export function useAddProduct() {
         params.imageURL,
         params.available,
         params.weight,
-        params.weightUnit
+        params.weightUnit,
+        params.stockQuantity,
       );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['products'] });
-      queryClient.invalidateQueries({ queryKey: ['priceFilterRange'] });
+      queryClient.invalidateQueries({ queryKey: ['adminProducts'] });
     },
   });
 }
@@ -146,6 +131,7 @@ export function useUpdateProduct() {
       available: boolean;
       weight: number;
       weightUnit: string;
+      stockQuantity: bigint;
     }) => {
       if (!actor) throw new Error('Actor not available');
       return actor.updateProduct(
@@ -157,11 +143,13 @@ export function useUpdateProduct() {
         params.imageURL,
         params.available,
         params.weight,
-        params.weightUnit
+        params.weightUnit,
+        params.stockQuantity,
       );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['products'] });
+      queryClient.invalidateQueries({ queryKey: ['adminProducts'] });
     },
   });
 }
@@ -177,20 +165,93 @@ export function useDeleteProduct() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['products'] });
+      queryClient.invalidateQueries({ queryKey: ['adminProducts'] });
+    },
+  });
+}
+
+export function useToggleProductAvailability() {
+  const { actor } = useActor();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ productId, available }: { productId: string; available: boolean }) => {
+      if (!actor) throw new Error('Actor not available');
+      return actor.toggleProductAvailability(productId, available);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+      queryClient.invalidateQueries({ queryKey: ['adminProducts'] });
+    },
+  });
+}
+
+export function useUpdateProductStock() {
+  const { actor } = useActor();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ productId, stockQuantity }: { productId: string; stockQuantity: bigint }) => {
+      if (!actor) throw new Error('Actor not available');
+      return actor.updateProductStock(productId, stockQuantity);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+      queryClient.invalidateQueries({ queryKey: ['adminProducts'] });
     },
   });
 }
 
 // ── Orders ────────────────────────────────────────────────────────────────────
+export function useGetMyOrders() {
+  const { actor, isFetching } = useActor();
+
+  return useQuery<Order[]>({
+    queryKey: ['myOrders'],
+    queryFn: async () => {
+      if (!actor) return [];
+      return actor.getMyOrders();
+    },
+    enabled: !!actor && !isFetching,
+  });
+}
+
+export function useGetOrder(orderId: string) {
+  const { actor, isFetching } = useActor();
+
+  return useQuery<Order | null>({
+    queryKey: ['order', orderId],
+    queryFn: async () => {
+      if (!actor) return null;
+      return actor.getOrder(orderId);
+    },
+    enabled: !!actor && !isFetching && !!orderId,
+    refetchInterval: 10_000,
+  });
+}
+
+export function useGetAllOrders() {
+  const { actor, isFetching } = useActor();
+
+  return useQuery<Order[]>({
+    queryKey: ['allOrders'],
+    queryFn: async () => {
+      if (!actor) return [];
+      return actor.getAllOrders();
+    },
+    enabled: !!actor && !isFetching,
+    refetchInterval: 10_000,
+  });
+}
 
 export function useCreateOrder() {
   const { actor } = useActor();
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (params: { deliveryPartnerId: string; amount: bigint }) => {
+    mutationFn: async ({ deliveryPartnerId, amount }: { deliveryPartnerId: string; amount: bigint }) => {
       if (!actor) throw new Error('Actor not available');
-      return actor.createOrder(params.deliveryPartnerId, params.amount);
+      return actor.createOrder(deliveryPartnerId, amount);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['myOrders'] });
@@ -199,69 +260,25 @@ export function useCreateOrder() {
   });
 }
 
-export function useGetMyOrders() {
-  const { actor, isFetching: actorFetching } = useActor();
-
-  return useQuery<Order[]>({
-    queryKey: ['myOrders'],
-    queryFn: async () => {
-      if (!actor) return [];
-      return actor.getMyOrders();
-    },
-    enabled: !!actor && !actorFetching,
-    refetchInterval: 15_000,
-  });
-}
-
-export function useGetOrder(orderId: string) {
-  const { actor, isFetching: actorFetching } = useActor();
-
-  return useQuery<Order | null>({
-    queryKey: ['order', orderId],
-    queryFn: async () => {
-      if (!actor) return null;
-      return actor.getOrder(orderId);
-    },
-    enabled: !!actor && !actorFetching && !!orderId,
-    refetchInterval: 10_000,
-  });
-}
-
-export function useGetAllOrders() {
-  const { actor, isFetching: actorFetching } = useActor();
-
-  return useQuery<Order[]>({
-    queryKey: ['allOrders'],
-    queryFn: async () => {
-      if (!actor) return [];
-      return actor.getAllOrders();
-    },
-    enabled: !!actor && !actorFetching,
-    refetchInterval: 15_000,
-  });
-}
-
 export function useUpdateOrderStatus() {
   const { actor } = useActor();
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (params: { orderId: string; status: OrderStatus }) => {
+    mutationFn: async ({ orderId, status }: { orderId: string; status: OrderStatus }) => {
       if (!actor) throw new Error('Actor not available');
-      return actor.updateOrderStatus(params.orderId, params.status);
+      return actor.updateOrderStatus(orderId, status);
     },
-    onSuccess: (_data, variables) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['allOrders'] });
       queryClient.invalidateQueries({ queryKey: ['myOrders'] });
-      queryClient.invalidateQueries({ queryKey: ['order', variables.orderId] });
     },
   });
 }
 
 // ── Delivery Partners ─────────────────────────────────────────────────────────
-
 export function useGetDeliveryPartners() {
-  const { actor, isFetching: actorFetching } = useActor();
+  const { actor, isFetching } = useActor();
 
   return useQuery<DeliveryPartner[]>({
     queryKey: ['deliveryPartners'],
@@ -269,7 +286,7 @@ export function useGetDeliveryPartners() {
       if (!actor) return [];
       return actor.getDeliveryPartners();
     },
-    enabled: !!actor && !actorFetching,
+    enabled: !!actor && !isFetching,
   });
 }
 
@@ -278,9 +295,9 @@ export function useAddDeliveryPartner() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (params: { name: string; mobileNumber: string }) => {
+    mutationFn: async ({ name, mobileNumber }: { name: string; mobileNumber: string }) => {
       if (!actor) throw new Error('Actor not available');
-      return actor.addDeliveryPartner(params.name, params.mobileNumber);
+      return actor.addDeliveryPartner(name, mobileNumber);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['deliveryPartners'] });
@@ -293,12 +310,70 @@ export function useSetDeliveryPartnerAvailability() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (params: { id: string; available: boolean }) => {
+    mutationFn: async ({ id, available }: { id: string; available: boolean }) => {
       if (!actor) throw new Error('Actor not available');
-      return actor.setDeliveryPartnerAvailability(params.id, params.available);
+      return actor.setDeliveryPartnerAvailability(id, available);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['deliveryPartners'] });
     },
+  });
+}
+
+// ── Admin Management ──────────────────────────────────────────────────────────
+export function useGetAdmins() {
+  const { actor, isFetching } = useActor();
+
+  return useQuery<Admin[] | null>({
+    queryKey: ['admins'],
+    queryFn: async () => {
+      if (!actor) return null;
+      return actor.getAdmins();
+    },
+    enabled: !!actor && !isFetching,
+  });
+}
+
+export function useAddAdmin() {
+  const { actor } = useActor();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ name, email }: { name: string; email: string }) => {
+      if (!actor) throw new Error('Actor not available');
+      return actor.addAdmin(name, email);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admins'] });
+    },
+  });
+}
+
+export function useRemoveAdmin() {
+  const { actor } = useActor();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (id: bigint) => {
+      if (!actor) throw new Error('Actor not available');
+      return actor.removeAdmin(id);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admins'] });
+    },
+  });
+}
+
+// ── Price Filter Range ────────────────────────────────────────────────────────
+export function useGetPriceFilterRange() {
+  const { actor, isFetching } = useActor();
+
+  return useQuery<[bigint, bigint]>({
+    queryKey: ['priceFilterRange'],
+    queryFn: async () => {
+      if (!actor) return [BigInt(0), BigInt(0)];
+      return actor.getPriceFilterRange();
+    },
+    enabled: !!actor && !isFetching,
   });
 }

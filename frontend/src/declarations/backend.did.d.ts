@@ -10,6 +10,12 @@ import type { ActorMethod } from '@icp-sdk/core/agent';
 import type { IDL } from '@icp-sdk/core/candid';
 import type { Principal } from '@icp-sdk/core/principal';
 
+export interface Admin {
+  'id' : bigint,
+  'name' : string,
+  'createdAt' : Time,
+  'email' : string,
+}
 export interface DeliveryPartner {
   'id' : string,
   'name' : string,
@@ -33,6 +39,7 @@ export interface Product {
   'id' : string,
   'categories' : Array<string>,
   'weight' : number,
+  'stockQuantity' : bigint,
   'priceAmount' : bigint,
   'name' : string,
   'weightUnit' : string,
@@ -40,6 +47,7 @@ export interface Product {
   'imageUrl' : string,
   'priceCurrency' : string,
 }
+export type Time = bigint;
 export interface UserProfile {
   'name' : string,
   'role' : string,
@@ -77,80 +85,44 @@ export interface _SERVICE {
   >,
   '_caffeineStorageUpdateGatewayPrincipals' : ActorMethod<[], undefined>,
   '_initializeAccessControlWithSecret' : ActorMethod<[string], undefined>,
-  /**
-   * / Add a delivery partner. Admin only.
-   */
+  'addAdmin' : ActorMethod<[string, string], undefined>,
   'addDeliveryPartner' : ActorMethod<[string, string], string>,
-  /**
-   * / Add a new product to the catalog. Admin only.
-   */
   'addNewProduct' : ActorMethod<
-    [string, Array<string>, bigint, string, string, boolean, number, string],
+    [
+      string,
+      Array<string>,
+      bigint,
+      string,
+      string,
+      boolean,
+      number,
+      string,
+      bigint,
+    ],
     string
   >,
   'assignCallerUserRole' : ActorMethod<[Principal, UserRole], undefined>,
-  /**
-   * / Create a new order. Requires a logged-in user (#user role).
-   * / The customerId is derived from the caller's principal to prevent spoofing.
-   */
   'createOrder' : ActorMethod<[string, bigint], string>,
-  /**
-   * / Delete a product from the catalog. Admin only.
-   */
   'deleteProduct' : ActorMethod<[string], undefined>,
-  /**
-   * / Get all orders. Admin only.
-   */
+  'getAdmins' : ActorMethod<[], [] | [Array<Admin>]>,
   'getAllOrders' : ActorMethod<[], Array<Order>>,
-  /**
-   * / Get the calling user's own profile. Requires at least #user role.
-   */
+  'getAllProductsForManagement' : ActorMethod<[], Array<Product>>,
   'getCallerUserProfile' : ActorMethod<[], [] | [UserProfile]>,
   'getCallerUserRole' : ActorMethod<[], UserRole>,
-  /**
-   * / List all delivery partners. Admin only.
-   */
   'getDeliveryPartners' : ActorMethod<[], Array<DeliveryPartner>>,
-  /**
-   * / Get all orders for the calling user. Requires #user role.
-   */
   'getMyOrders' : ActorMethod<[], Array<Order>>,
-  /**
-   * / Get a specific order. Users can only view their own orders; admins can view any.
-   */
   'getOrder' : ActorMethod<[string], [] | [Order]>,
-  /**
-   * / Get the min/max price range across all products. Public — no authentication required.
-   */
   'getPriceFilterRange' : ActorMethod<[], [bigint, bigint]>,
-  /**
-   * / Get a single product by ID. Public — no authentication required.
-   */
   'getProduct' : ActorMethod<[string], [] | [Product]>,
-  /**
-   * / Browse the product catalog. Public — no authentication required.
-   */
   'getProducts' : ActorMethod<[], Array<Product>>,
-  /**
-   * / Get another user's profile. Admins can view any profile; users can only view their own.
-   */
   'getUserProfile' : ActorMethod<[Principal], [] | [UserProfile]>,
+  'isAdmin' : ActorMethod<[string], boolean>,
   'isCallerAdmin' : ActorMethod<[], boolean>,
-  /**
-   * / Save or update the calling user's profile. Requires at least #user role.
-   */
+  'removeAdmin' : ActorMethod<[bigint], undefined>,
   'saveCallerUserProfile' : ActorMethod<[UserProfile], undefined>,
-  /**
-   * / Toggle a delivery partner's availability. Admin only.
-   */
   'setDeliveryPartnerAvailability' : ActorMethod<[string, boolean], undefined>,
-  /**
-   * / Update an order's status. Admin only.
-   */
+  'toggleProductAvailability' : ActorMethod<[string, boolean], undefined>,
   'updateOrderStatus' : ActorMethod<[string, OrderStatus], undefined>,
-  /**
-   * / Update an existing product. Admin only.
-   */
   'updateProduct' : ActorMethod<
     [
       string,
@@ -162,9 +134,11 @@ export interface _SERVICE {
       boolean,
       number,
       string,
+      bigint,
     ],
     undefined
   >,
+  'updateProductStock' : ActorMethod<[string, bigint], undefined>,
 }
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];

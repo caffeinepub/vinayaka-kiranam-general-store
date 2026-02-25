@@ -2,9 +2,8 @@ import React, { useState } from 'react';
 import { useInternetIdentity } from '../../hooks/useInternetIdentity';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCart } from '../../contexts/CartContext';
-import { useGetCallerUserProfile, useIsCallerAdmin } from '../../hooks/useQueries';
+import { useGetCallerUserProfile } from '../../hooks/useQueries';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,25 +18,22 @@ import {
   Menu,
   X,
   Package,
-  Truck,
   Settings,
   LayoutDashboard,
   Home,
-  Bell,
 } from 'lucide-react';
-import NotificationBell from '../notifications/NotificationBell';
 
 interface HeaderProps {
   currentPage: string;
   onNavigate: (page: string) => void;
+  isAdmin?: boolean;
 }
 
-export default function Header({ currentPage, onNavigate }: HeaderProps) {
+export default function Header({ currentPage, onNavigate, isAdmin = false }: HeaderProps) {
   const { identity, clear } = useInternetIdentity();
   const queryClient = useQueryClient();
   const { itemCount } = useCart();
   const { data: userProfile } = useGetCallerUserProfile();
-  const { data: isAdmin } = useIsCallerAdmin();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isAuthenticated = !!identity;
@@ -83,7 +79,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
             />
             <div className="hidden sm:block">
               <p className="text-sm font-bold text-foreground leading-tight">Vinayaka Kiranam</p>
-              <p className="text-xs text-saffron font-medium">& General Store</p>
+              <p className="text-xs text-muted-foreground font-medium">& General Store</p>
             </div>
           </button>
 
@@ -98,7 +94,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
                     onClick={() => onNavigate(link.id)}
                     className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                       currentPage === link.id
-                        ? 'bg-saffron-light text-saffron'
+                        ? 'bg-primary/10 text-primary'
                         : 'text-muted-foreground hover:text-foreground hover:bg-accent'
                     }`}
                   >
@@ -112,28 +108,25 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
           {/* Right Actions */}
           <div className="flex items-center gap-2">
             {isAuthenticated && !isAdmin && !isDeliveryPartner && (
-              <>
-                <NotificationBell />
-                <button
-                  onClick={() => onNavigate('cart')}
-                  className="relative p-2 rounded-lg hover:bg-accent transition-colors"
-                >
-                  <ShoppingCart className="w-5 h-5 text-foreground" />
-                  {itemCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-saffron text-white text-xs rounded-full flex items-center justify-center font-bold">
-                      {itemCount > 9 ? '9+' : itemCount}
-                    </span>
-                  )}
-                </button>
-              </>
+              <button
+                onClick={() => onNavigate('cart')}
+                className="relative p-2 rounded-lg hover:bg-accent transition-colors"
+              >
+                <ShoppingCart className="w-5 h-5 text-foreground" />
+                {itemCount > 0 && (
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center font-bold">
+                    {itemCount > 9 ? '9+' : itemCount}
+                  </span>
+                )}
+              </button>
             )}
 
             {isAuthenticated ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="icon" className="rounded-full">
-                    <div className="w-8 h-8 rounded-full bg-saffron-light flex items-center justify-center">
-                      <User className="w-4 h-4 text-saffron" />
+                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                      <User className="w-4 h-4 text-primary" />
                     </div>
                   </Button>
                 </DropdownMenuTrigger>
@@ -162,7 +155,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
               <Button
                 onClick={() => onNavigate('login')}
                 size="sm"
-                className="bg-saffron hover:bg-saffron-dark text-white"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground"
               >
                 Login
               </Button>
@@ -182,7 +175,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
 
         {/* Mobile Nav */}
         {mobileMenuOpen && isAuthenticated && (
-          <div className="md:hidden border-t border-border py-3 space-y-1 animate-fade-in">
+          <div className="md:hidden border-t border-border py-3 space-y-1">
             {navLinks.map((link) => {
               const Icon = link.icon;
               return (
@@ -194,7 +187,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
                   }}
                   className={`w-full flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     currentPage === link.id
-                      ? 'bg-saffron-light text-saffron'
+                      ? 'bg-primary/10 text-primary'
                       : 'text-muted-foreground hover:text-foreground hover:bg-accent'
                   }`}
                 >
