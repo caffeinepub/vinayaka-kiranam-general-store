@@ -1,0 +1,9 @@
+{
+  "frontend/src/App.tsx": "Main application entry point that handles authentication state, routing between customer/delivery partner/admin panels, profile setup modal, and wraps everything in CartProvider with a consistent header and footer layout.",
+  "frontend/src/components/delivery/EarningsDashboard.tsx": "Delivery partner earnings dashboard showing today's, weekly, and all-time earnings in INR with per-order breakdown cards and completed deliveries list.",
+  "frontend/src/components/admin/AdminDashboard.tsx": "Admin overview dashboard displaying key metrics (total orders, pending, delivered, revenue in INR), quick action buttons to navigate to sub-sections, and a recent orders list.",
+  "frontend/src/components/admin/ProductManagement.tsx": "Admin product catalog management screen with a list of all products, inline availability toggle, edit and delete actions, and a button to open the ProductForm for adding new products.",
+  "frontend/src/components/admin/ProductForm.tsx": "Modal dialog form for adding or editing products with fields for name, price in INR, weight/unit, image URL preview, category multi-select pills, and availability toggle.",
+  "frontend/src/components/admin/OrderManagement.tsx": "Admin order management screen with tabbed active/completed views, status update buttons, delivery partner assignment dropdown, and real-time polling via React Query.",
+  "frontend/src/components/admin/AppSettings.tsx": "Admin app settings screen for editing store name (default: Vinayaka Kiranam & General Store), tagline, and logo URL with live preview and localStorage persistence."
+}

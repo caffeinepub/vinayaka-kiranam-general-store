@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Online delivery app for 'Vinayaka Kiranam & General Store' — a grocery/retail delivery platform with customer, delivery partner, and vendor/admin panels featuring real-time tracking, COD payments in INR, GPS navigation, earnings dashboard, menu management, push notifications, scheduled delivery, and ratings/reviews.",
+  "architectural_notes": [
+    "Multi-role app: Customer, Delivery Partner, and Vendor/Admin panels",
+    "Store name: Vinayaka Kiranam & General Store",
+    "Payment: COD only, all prices in INR",
+    "Customer auth: Mobile phone OTP login",
+    "Admin auth: Email and mobile number login"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Store logo for 'Vinayaka Kiranam & General Store' — a vibrant emblem with a stylized grain/wheat motif and the store initials 'VK', in saffron-orange and green on a warm cream background (store-logo.dim_256x256.png)\n- Hero banner image for the customer home screen — a colorful flat-illustration of fresh Indian grocery items (vegetables, spices, grains, dairy) arranged on a wooden surface with warm saffron tones (hero-banner.dim_1200x400.png)\n- Delivery partner illustration — a friendly cartoon delivery person on a scooter carrying a grocery bag, in saffron and green brand colors (delivery-partner.dim_400x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-design-a-warm-vibrant-visual-theme-inspired-by-indian-grocery-kirana-stores-saffron-orange-and-deep-green-as-primary-brand-colors-clean-card-based-layouts-bold-hindi-english-dual-typography-and-consistent-use-of-the-store-name-vinayaka-kiranam-general-store-throughout-the-ui-apply-this-theme-consistently-across-all-panels-customer-delivery-partner-admin",
+      "title": "Design a warm, vibrant visual theme inspired by Indian grocery/kirana stores: saffron-orange and deep green as primary brand colors, clean card-based layouts, bold Hindi/English dual typography, and consistent use of the store name 'Vinayaka Kiranam & General Store' throughout the UI. Apply this theme consistently across all panels (customer, delivery partner, admin).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-customer-registration-and-login-flow-using-mobile-phone-number-and-otp-verification-store-customer-profiles-name-phone-number-saved-delivery-addresses-in-the-backend-after-login-customers-land-on-the-home-browsing-screen",
+      "title": "Implement a customer registration and login flow using mobile phone number and OTP verification. Store customer profiles (name, phone number, saved delivery addresses) in the backend. After login, customers land on the home/browsing screen.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-product-catalog-browser-for-customers-products-are-organized-by-category-e-g-grains-dairy-snacks-beverages-personal-care-each-product-card-shows-name-image-price-in-indian-rupees-unit-e-g-500g-1l-and-an-add-to-cart-button-include-a-search-bar-and-filters-for-category-price-range-and-availability",
+      "title": "Build a product catalog browser for customers. Products are organized by category (e.g., Grains, Dairy, Snacks, Beverages, Personal Care). Each product card shows name, image, price in Indian Rupees (₹), unit (e.g., 500g, 1L), and an 'Add to Cart' button. Include a search bar and filters for category, price range, and availability.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-shopping-cart-where-customers-can-add-remove-products-and-adjust-quantities-the-cart-shows-itemized-totals-subtotal-delivery-fee-and-grand-total-all-in-inr-cart-state-updates-in-real-time-as-items-are-modified",
+      "title": "Implement a shopping cart where customers can add/remove products and adjust quantities. The cart shows itemized totals, subtotal, delivery fee, and grand total — all in INR (₹). Cart state updates in real time as items are modified.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-checkout-flow-supporting-cash-on-delivery-cod-as-the-payment-method-allow-customers-to-select-or-add-a-delivery-address-choose-between-immediate-or-scheduled-delivery-date-time-picker-for-future-slots-and-confirm-the-order-on-confirmation-create-an-order-record-in-the-backend-with-status-pending",
+      "title": "Implement a checkout flow supporting Cash on Delivery (COD) as the payment method. Allow customers to select or add a delivery address, choose between immediate or scheduled delivery (date/time picker for future slots), and confirm the order. On confirmation, create an order record in the backend with status 'Pending'.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-real-time-order-tracking-screen-for-customers-after-placing-an-order-customers-can-view-the-order-s-current-status-pending-confirmed-preparing-out-for-delivery-delivered-display-each-status-transition-with-a-timestamp-show-a-simulated-map-route-view-indicating-the-delivery-partner-s-progress",
+      "title": "Build a real-time order tracking screen for customers. After placing an order, customers can view the order's current status (Pending → Confirmed → Preparing → Out for Delivery → Delivered). Display each status transition with a timestamp. Show a simulated map/route view indicating the delivery partner's progress.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-ratings-and-reviews-system-where-customers-can-rate-a-completed-order-1-5-stars-and-leave-a-text-review-for-the-store-and-or-the-delivery-partner-display-aggregate-ratings-on-the-store-home-page-and-on-each-delivery-partner-s-profile",
+      "title": "Implement a ratings and reviews system where customers can rate a completed order (1–5 stars) and leave a text review for the store and/or the delivery partner. Display aggregate ratings on the store home page and on each delivery partner's profile.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-delivery-partner-panel-with-its-own-login-mobile-number-otp-the-panel-includes-1-an-availability-toggle-online-offline-that-controls-whether-new-orders-are-assigned-to-them-2-an-active-order-view-showing-the-customer-s-address-and-a-simulated-gps-navigation-route-display-3-order-status-update-buttons-accept-picked-up-delivered",
+      "title": "Create a Delivery Partner panel with its own login (mobile number + OTP). The panel includes: (1) an availability toggle (Online/Offline) that controls whether new orders are assigned to them; (2) an active order view showing the customer's address and a simulated GPS navigation/route display; (3) order status update buttons (Accept → Picked Up → Delivered).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-delivery-partner-earnings-dashboard-showing-total-earnings-today-this-week-and-all-time-number-of-completed-orders-per-period-per-order-breakdown-order-id-date-amount-earned-all-amounts-displayed-in",
+      "title": "Build a delivery partner earnings dashboard showing: total earnings today, this week, and all-time; number of completed orders per period; per-order breakdown (order ID, date, amount earned). All amounts displayed in ₹.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-vendor-admin-panel-with-login-via-email-address-and-or-mobile-number-the-admin-can-manage-the-product-catalog-add-edit-delete-products-name-category-price-in-unit-image-url-availability-toggle-view-and-manage-incoming-orders-see-new-orders-update-prep-time-estimate-assign-to-a-delivery-partner-update-order-status-and-view-a-simple-dashboard-with-today-s-order-count-and-revenue-in",
+      "title": "Implement a Vendor/Admin panel with login via email address and/or mobile number. The admin can: manage the product catalog (add, edit, delete products — name, category, price in ₹, unit, image URL, availability toggle); view and manage incoming orders (see new orders, update prep time estimate, assign to a delivery partner, update order status); and view a simple dashboard with today's order count and revenue in ₹.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-app-settings-screen-in-the-admin-panel-for-store-branding-admin-can-edit-the-store-display-name-default-vinayaka-kiranam-general-store-upload-or-set-a-store-logo-url-and-update-a-store-tagline-these-settings-are-stored-in-the-backend-and-reflected-on-the-customer-facing-home-screen",
+      "title": "Implement an app settings screen in the Admin panel for store branding: admin can edit the store display name (default: 'Vinayaka Kiranam & General Store'), upload or set a store logo URL, and update a store tagline. These settings are stored in the backend and reflected on the customer-facing home screen.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-in-app-notification-banner-system-simulated-push-notifications-that-displays-alerts-to-customers-for-order-status-updates-confirmed-out-for-delivery-delivered-promotional-banners-discounts-set-by-the-admin-and-order-delay-notices-notifications-appear-as-an-in-app-notification-bell-with-an-unread-count-badge",
+      "title": "Implement an in-app notification/banner system (simulated push notifications) that displays alerts to customers for: order status updates (confirmed, out for delivery, delivered), promotional banners/discounts set by the admin, and order delay notices. Notifications appear as an in-app notification bell with an unread count badge.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Customer: Real-time order tracking via GPS maps",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Customer: Menu browsing and search with filters (price, ratings, dietary)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Customer: Shopping cart with real-time cost updates",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Customer: COD payment option with prices in Indian currency (INR)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Customer: Login/registration with mobile phone number (OTP)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Delivery Partner: GPS navigation with optimized routes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Delivery Partner: Earnings dashboard (daily/weekly income, tips, bonuses, completed orders)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Delivery Partner: Availability toggle (online/offline status)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Vendor/Admin: Menu management (update items, prices, images, availability)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Vendor/Admin: Order notifications with prep time estimates",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Vendor/Admin: App management (logo, app name editing, admin login via email and mobile)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Shared: Push notifications for discounts, delays, promotions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Shared: Scheduled delivery (book orders for future dates/times)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Shared: Ratings and reviews system",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Vinayaka Kiranam & General Store",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

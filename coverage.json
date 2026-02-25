@@ -1,0 +1,351 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T07:29:47.920Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 12,
+    "implemented": 12,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Design a warm, vibrant visual theme inspired by Indian grocery/kirana stores: saffron-orange and deep green as primary brand colors, clean card-based layouts, bold Hindi/English dual typography, and consistent use of the store name 'Vinayaka Kiranam & General Store' throughout the UI. Apply this theme consistently across all panels (customer, delivery partner, admin).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/layout/AppLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Implement a Vendor/Admin panel with login via email address and/or mobile number. The admin can: manage the product catalog (add, edit, delete products — name, category, price in ₹, unit, image URL, availability toggle); view and manage incoming orders (see new orders, update prep time estimate, assign to a delivery partner, update order status); and view a simple dashboard with today's order count and revenue in ₹.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/admin/AdminDashboard.tsx",
+          "frontend/src/components/admin/ProductManagement.tsx",
+          "frontend/src/components/admin/ProductForm.tsx",
+          "frontend/src/components/admin/OrderManagement.tsx",
+          "frontend/src/components/admin/OrderCard.tsx",
+          "frontend/src/hooks/useAdminOrders.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/admin/AdminDashboard.tsx",
+          "frontend/src/components/admin/ProductManagement.tsx",
+          "frontend/src/components/admin/ProductForm.tsx",
+          "frontend/src/components/admin/OrderManagement.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Implement an app settings screen in the Admin panel for store branding: admin can edit the store display name (default: 'Vinayaka Kiranam & General Store'), upload or set a store logo URL, and update a store tagline. These settings are stored in the backend and reflected on the customer-facing home screen.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/admin/AppSettings.tsx",
+          "frontend/src/components/common/StoreBranding.tsx",
+          "frontend/src/hooks/useStoreBranding.ts",
+          "frontend/src/components/layout/Header.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/admin/AppSettings.tsx",
+          "frontend/src/components/layout/Header.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Implement an in-app notification/banner system (simulated push notifications) that displays alerts to customers for: order status updates (confirmed, out for delivery, delivered), promotional banners/discounts set by the admin, and order delay notices. Notifications appear as an in-app notification bell with an unread count badge.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/notifications/NotificationBell.tsx",
+          "frontend/src/components/notifications/NotificationPanel.tsx",
+          "frontend/src/components/admin/PromotionalBanner.tsx",
+          "frontend/src/hooks/useNotifications.ts",
+          "frontend/src/components/layout/Navigation.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/notifications/NotificationBell.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement a customer registration and login flow using mobile phone number and OTP verification. Store customer profiles (name, phone number, saved delivery addresses) in the backend. After login, customers land on the home/browsing screen.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/auth/LoginButton.tsx",
+          "frontend/src/components/auth/ProfileSetup.tsx",
+          "frontend/src/hooks/useUserProfile.ts",
+          "frontend/src/components/auth/ProtectedRoute.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/auth/ProfileSetup.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Build a product catalog browser for customers. Products are organized by category (e.g., Grains, Dairy, Snacks, Beverages, Personal Care). Each product card shows name, image, price in Indian Rupees (₹), unit (e.g., 500g, 1L), and an 'Add to Cart' button. Include a search bar and filters for category, price range, and availability.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/products/ProductCatalog.tsx",
+          "frontend/src/components/products/ProductCard.tsx",
+          "frontend/src/components/products/ProductFilters.tsx",
+          "frontend/src/components/products/ProductSearch.tsx",
+          "frontend/src/hooks/useProducts.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/products/ProductCatalog.tsx",
+          "frontend/src/components/products/ProductCard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement a shopping cart where customers can add/remove products and adjust quantities. The cart shows itemized totals, subtotal, delivery fee, and grand total — all in INR (₹). Cart state updates in real time as items are modified.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/contexts/CartContext.tsx",
+          "frontend/src/components/cart/Cart.tsx",
+          "frontend/src/components/cart/CartItem.tsx",
+          "frontend/src/components/cart/CartSummary.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/contexts/CartContext.tsx",
+          "frontend/src/components/cart/Cart.tsx",
+          "frontend/src/components/cart/CartItem.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement a checkout flow supporting Cash on Delivery (COD) as the payment method. Allow customers to select or add a delivery address, choose between immediate or scheduled delivery (date/time picker for future slots), and confirm the order. On confirmation, create an order record in the backend with status 'Pending'.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/checkout/Checkout.tsx",
+          "frontend/src/components/checkout/AddressSelector.tsx",
+          "frontend/src/components/checkout/DeliveryTimePicker.tsx",
+          "frontend/src/components/checkout/OrderConfirmation.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/checkout/Checkout.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Build a real-time order tracking screen for customers. After placing an order, customers can view the order's current status (Pending → Confirmed → Preparing → Out for Delivery → Delivered). Display each status transition with a timestamp. Show a simulated map/route view indicating the delivery partner's progress.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/orders/OrderTracking.tsx",
+          "frontend/src/components/orders/OrderStatusTimeline.tsx",
+          "frontend/src/components/orders/SimulatedMap.tsx",
+          "frontend/src/components/orders/OrderHistory.tsx",
+          "frontend/src/hooks/useOrder.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/orders/OrderTracking.tsx",
+          "frontend/src/components/orders/OrderStatusTimeline.tsx",
+          "frontend/src/components/orders/SimulatedMap.tsx",
+          "frontend/src/components/orders/OrderHistory.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement a ratings and reviews system where customers can rate a completed order (1–5 stars) and leave a text review for the store and/or the delivery partner. Display aggregate ratings on the store home page and on each delivery partner's profile.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/reviews/ReviewPrompt.tsx",
+          "frontend/src/components/reviews/StarRating.tsx",
+          "frontend/src/components/reviews/AverageRating.tsx",
+          "frontend/src/components/customer/CustomerHome.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/reviews/ReviewPrompt.tsx",
+          "frontend/src/components/reviews/StarRating.tsx",
+          "frontend/src/components/customer/CustomerHome.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Create a Delivery Partner panel with its own login (mobile number + OTP). The panel includes: (1) an availability toggle (Online/Offline) that controls whether new orders are assigned to them; (2) an active order view showing the customer's address and a simulated GPS navigation/route display; (3) order status update buttons (Accept → Picked Up → Delivered).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/delivery/DeliveryPartnerDashboard.tsx",
+          "frontend/src/components/delivery/AvailabilityToggle.tsx",
+          "frontend/src/components/delivery/ActiveOrder.tsx",
+          "frontend/src/hooks/useDeliveryPartner.ts",
+          "frontend/src/components/delivery/DeliveryPartnerHome.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/delivery/DeliveryPartnerDashboard.tsx",
+          "frontend/src/components/delivery/DeliveryPartnerHome.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Build a delivery partner earnings dashboard showing: total earnings today, this week, and all-time; number of completed orders per period; per-order breakdown (order ID, date, amount earned). All amounts displayed in ₹.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/delivery/EarningsDashboard.tsx",
+          "frontend/src/components/delivery/EarningsCard.tsx",
+          "frontend/src/components/delivery/CompletedOrdersList.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/delivery/EarningsDashboard.tsx",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/delivery-partner.dim_400x400.png",
+    "frontend/public/assets/generated/hero-banner.dim_1200x400.png",
+    "frontend/public/assets/generated/store-logo.dim_256x256.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/admin/AdminDashboard.tsx",
+    "frontend/src/components/admin/AppSettings.tsx",
+    "frontend/src/components/admin/OrderManagement.tsx",
+    "frontend/src/components/admin/ProductForm.tsx",
+    "frontend/src/components/admin/ProductManagement.tsx",
+    "frontend/src/components/auth/LoginPage.tsx",
+    "frontend/src/components/auth/ProfileSetup.tsx",
+    "frontend/src/components/cart/Cart.tsx",
+    "frontend/src/components/cart/CartItem.tsx",
+    "frontend/src/components/checkout/Checkout.tsx",
+    "frontend/src/components/customer/CustomerHome.tsx",
+    "frontend/src/components/delivery/DeliveryPartnerDashboard.tsx",
+    "frontend/src/components/delivery/DeliveryPartnerHome.tsx",
+    "frontend/src/components/delivery/EarningsDashboard.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/components/notifications/NotificationBell.tsx",
+    "frontend/src/components/orders/OrderHistory.tsx",
+    "frontend/src/components/orders/OrderStatusTimeline.tsx",
+    "frontend/src/components/orders/OrderTracking.tsx",
+    "frontend/src/components/orders/SimulatedMap.tsx",
+    "frontend/src/components/products/ProductCard.tsx",
+    "frontend/src/components/products/ProductCatalog.tsx",
+    "frontend/src/components/reviews/ReviewPrompt.tsx",
+    "frontend/src/components/reviews/StarRating.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/contexts/CartContext.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
