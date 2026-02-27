@@ -6,82 +6,64 @@ import BackButton from "../common/BackButton";
 interface Category {
   id: string;
   label: string;
-  image: string;
+  emoji: string;
   color: string;
 }
 
 const CATEGORIES: Category[] = [
   {
-    id: "fruits-vegetables",
-    label: "Fruits & Vegetables",
-    image: "/assets/generated/category-produce.dim_128x128.png",
-    color: "bg-green-50 border-green-200",
-  },
-  {
-    id: "dairy",
-    label: "Dairy",
-    image: "/assets/generated/category-dairy.dim_128x128.png",
-    color: "bg-blue-50 border-blue-200",
-  },
-  {
-    id: "bakery",
-    label: "Bakery",
-    image: "/assets/generated/category-bakery.dim_128x128.png",
-    color: "bg-amber-50 border-amber-200",
-  },
-  {
-    id: "beverages",
-    label: "Beverages",
-    image: "/assets/generated/category-beverages.dim_128x128.png",
-    color: "bg-cyan-50 border-cyan-200",
-  },
-  {
-    id: "meat",
-    label: "Meat & Seafood",
-    image: "/assets/generated/category-meat.dim_128x128.png",
+    id: "Fruits",
+    label: "Fruits",
+    emoji: "🍎",
     color: "bg-red-50 border-red-200",
   },
   {
-    id: "snacks",
+    id: "Vegetables",
+    label: "Vegetables",
+    emoji: "🥦",
+    color: "bg-green-50 border-green-200",
+  },
+  {
+    id: "Dairy",
+    label: "Dairy",
+    emoji: "🥛",
+    color: "bg-blue-50 border-blue-200",
+  },
+  {
+    id: "Bakery",
+    label: "Bakery",
+    emoji: "🍞",
+    color: "bg-amber-50 border-amber-200",
+  },
+  {
+    id: "Beverages",
+    label: "Beverages",
+    emoji: "🥤",
+    color: "bg-cyan-50 border-cyan-200",
+  },
+  {
+    id: "Snacks",
     label: "Snacks",
-    image: "/assets/generated/category-snacks.dim_128x128.png",
+    emoji: "🍿",
     color: "bg-orange-50 border-orange-200",
   },
   {
-    id: "frozen",
-    label: "Frozen Foods",
-    image: "/assets/generated/category-frozen.dim_128x128.png",
-    color: "bg-indigo-50 border-indigo-200",
-  },
-  {
-    id: "household",
-    label: "Household",
-    image: "/assets/generated/category-household.dim_128x128.png",
-    color: "bg-purple-50 border-purple-200",
-  },
-  {
-    id: "cleaning",
-    label: "Cleaning",
-    image: "/assets/generated/category-household.dim_128x128.png",
-    color: "bg-teal-50 border-teal-200",
-  },
-  {
-    id: "kitchen",
-    label: "Kitchen Essentials",
-    image: "/assets/generated/category-produce.dim_128x128.png",
+    id: "Groceries",
+    label: "Groceries",
+    emoji: "🛒",
     color: "bg-yellow-50 border-yellow-200",
   },
   {
-    id: "toiletries",
-    label: "Toiletries",
-    image: "/assets/generated/category-household.dim_128x128.png",
-    color: "bg-pink-50 border-pink-200",
+    id: "Household",
+    label: "Household",
+    emoji: "🏠",
+    color: "bg-purple-50 border-purple-200",
   },
   {
-    id: "personalcare",
+    id: "Personal Care",
     label: "Personal Care",
-    image: "/assets/generated/category-household.dim_128x128.png",
-    color: "bg-rose-50 border-rose-200",
+    emoji: "🧴",
+    color: "bg-pink-50 border-pink-200",
   },
 ];
 
@@ -124,16 +106,9 @@ export default function CategoryBrowser({
                 onClick={() => onCategorySelect(cat.id)}
                 className={`${cat.color} border-2 rounded-2xl p-4 flex flex-col items-center gap-3 hover:shadow-md transition-all hover:scale-105 active:scale-95`}
               >
-                <img
-                  src={cat.image}
-                  alt={cat.label}
-                  className="w-16 h-16 object-contain"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src =
-                      "https://placehold.co/64x64/f5f0e8/2d5a27?text=" +
-                      encodeURIComponent(cat.label[0]);
-                  }}
-                />
+                <span className="text-4xl" role="img" aria-label={cat.label}>
+                  {cat.emoji}
+                </span>
                 <span className="text-sm font-semibold text-deep-green font-poppins text-center leading-tight">
                   {cat.label}
                 </span>

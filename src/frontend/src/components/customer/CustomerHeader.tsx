@@ -33,9 +33,9 @@ export default function CustomerHeader({
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           >
             <img
-              src="/assets/generated/store-logo.dim_256x256.png"
+              src="/assets/generated/vk-logo-transparent.dim_200x200.png"
               alt="Store Logo"
-              className="w-8 h-8 rounded-full object-cover"
+              className="w-8 h-8 object-contain"
             />
             <span className="font-poppins font-bold text-lg text-saffron-300">
               Vinayaka Kiranam

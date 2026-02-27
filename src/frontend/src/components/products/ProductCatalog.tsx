@@ -34,6 +34,7 @@ export default function ProductCatalog() {
         <div className="flex items-center justify-between mb-4">
           <h1 className="text-2xl font-bold text-deep-green font-poppins">Products</h1>
           <button
+            type="button"
             onClick={() => setShowFilters(!showFilters)}
             className="flex items-center gap-1.5 text-sm text-deep-green/70 hover:text-deep-green border border-deep-green/20 rounded-lg px-3 py-1.5 transition-colors"
           >
@@ -54,6 +55,7 @@ export default function ProductCatalog() {
           />
           {search && (
             <button
+              type="button"
               onClick={() => setSearch('')}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-deep-green/40 hover:text-deep-green"
             >
@@ -68,6 +70,7 @@ export default function ProductCatalog() {
             <h3 className="font-semibold text-deep-green font-poppins text-sm mb-3">Filter by Category</h3>
             <div className="flex flex-wrap gap-2 mb-4">
               <button
+                type="button"
                 onClick={() => setSelectedCategory(null)}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                   selectedCategory === null
@@ -79,6 +82,7 @@ export default function ProductCatalog() {
               </button>
               {categories.map((cat: string) => (
                 <button
+                  type="button"
                   key={cat}
                   onClick={() => setSelectedCategory(cat === selectedCategory ? null : cat)}
                   className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${

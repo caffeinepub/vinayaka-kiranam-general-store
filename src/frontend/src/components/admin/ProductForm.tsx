@@ -17,7 +17,7 @@ import { useCamera } from '../../camera/useCamera';
 
 const CATEGORIES = [
   'Groceries', 'Vegetables', 'Fruits', 'Dairy', 'Beverages',
-  'Snacks', 'Bakery', 'Household', 'Personal Care', 'Frozen',
+  'Snacks', 'Bakery', 'Household', 'Personal Care',
 ];
 
 const MAX_FILE_SIZE_MB = 5;
@@ -99,13 +99,20 @@ function CameraModal({
   } = useCamera({ facingMode: 'environment', quality: 0.85, format: 'image/jpeg' });
 
   useEffect(() => {
-    if (open) {
-      startCamera();
-    } else {
-      stopCamera();
+    try {
+      if (open) {
+        startCamera().catch(() => {
+          // Camera start failed — error state handled inside useCamera
+        });
+      } else {
+        stopCamera().catch(() => {
+          // Camera stop failed — not critical
+        });
+      }
+    } catch {
+      // Prevent any synchronous errors from crashing the component
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [open, startCamera, stopCamera]);
 
   const handleCapture = async () => {
     const file = await capturePhoto();

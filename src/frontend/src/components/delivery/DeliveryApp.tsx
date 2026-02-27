@@ -1,50 +1,16 @@
 import { useState } from "react";
-import { useInternetIdentity } from "../../hooks/useInternetIdentity";
-import { useQueryClient } from "@tanstack/react-query";
-import { useGetCallerUserProfile, useGetDeliveryPartners } from "../../hooks/useQueries";
-import LoginPage from "../auth/LoginPage";
 import DeliveryPartnerHome from "./DeliveryPartnerHome";
 import DeliveryPartnerDashboard from "./DeliveryPartnerDashboard";
 import EarningsDashboard from "./EarningsDashboard";
 
-type DeliveryView = "login" | "home" | "deliveries" | "earnings";
+type DeliveryView = "home" | "deliveries" | "earnings";
 
 interface DeliveryAppProps {
   onBack: () => void;
 }
 
 export default function DeliveryApp({ onBack }: DeliveryAppProps) {
-  const { identity, clear } = useInternetIdentity();
-  const queryClient = useQueryClient();
-  const [view, setView] = useState<DeliveryView>("login");
-
-  const isAuthenticated = !!identity;
-
-  const { data: userProfile } = useGetCallerUserProfile();
-  const { data: partners } = useGetDeliveryPartners();
-
-  const partnerName = userProfile?.name;
-  const matchedPartner = partners?.find(
-    (p) => partnerName && p.name.toLowerCase() === partnerName.toLowerCase()
-  );
-  const partnerId = matchedPartner?.id;
-
-  const handleLogout = async () => {
-    await clear();
-    queryClient.clear();
-    setView("login");
-    onBack();
-  };
-
-  if (!isAuthenticated || view === "login") {
-    return (
-      <LoginPage
-        role="delivery-partner"
-        onLoginSuccess={() => setView("home")}
-        onBack={onBack}
-      />
-    );
-  }
+  const [view, setView] = useState<DeliveryView>("home");
 
   const navItems: { id: DeliveryView; label: string }[] = [
     { id: "home", label: "Home" },
@@ -58,9 +24,9 @@ export default function DeliveryApp({ onBack }: DeliveryAppProps) {
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img
-              src="/assets/generated/delivery-partner.dim_400x400.png"
-              alt="Delivery"
-              className="w-9 h-9 rounded-full object-cover border-2 border-saffron"
+              src="/assets/generated/vk-logo-transparent.dim_200x200.png"
+              alt="Vinayaka Kiranam"
+              className="w-9 h-9 object-contain"
             />
             <div>
               <span className="font-bold text-lg tracking-tight font-poppins">Vinayaka Kiranam</span>
@@ -86,10 +52,10 @@ export default function DeliveryApp({ onBack }: DeliveryAppProps) {
             ))}
             <button
               type="button"
-              onClick={handleLogout}
+              onClick={onBack}
               className="px-3 py-1.5 rounded-lg text-sm font-medium text-green-100 hover:bg-red-700 hover:text-white transition-colors ml-1"
             >
-              Logout
+              ← Back
             </button>
           </nav>
         </div>
@@ -99,20 +65,16 @@ export default function DeliveryApp({ onBack }: DeliveryAppProps) {
         {view === "home" && (
           <DeliveryPartnerHome
             onNavigate={(page) => setView(page as DeliveryView)}
-            partnerName={partnerName}
-            partnerId={partnerId}
             onBack={onBack}
           />
         )}
         {view === "deliveries" && (
           <DeliveryPartnerDashboard
-            partnerId={partnerId}
             onBack={() => setView("home")}
           />
         )}
         {view === "earnings" && (
           <EarningsDashboard
-            partnerId={partnerId}
             onBack={() => setView("home")}
           />
         )}

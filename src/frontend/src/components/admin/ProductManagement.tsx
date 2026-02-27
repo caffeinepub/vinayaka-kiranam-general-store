@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Plus, Search, Edit2, Trash2, Package, Loader2 } from 'lucide-react';
 import BackButton from '../common/BackButton';
 import { Switch } from '@/components/ui/switch';
@@ -9,6 +9,36 @@ import {
   useUpdateProductStock,
 } from '../../hooks/useQueries';
 import ProductForm from './ProductForm';
+
+class ProductFormErrorBoundary extends React.Component<
+  { children: React.ReactNode; onReset: () => void },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode; onReset: () => void }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="p-8 text-center">
+          <p className="text-red-500 mb-4">Something went wrong loading the product form.</p>
+          <button
+            type="button"
+            onClick={() => { this.setState({ hasError: false }); this.props.onReset(); }}
+            className="px-4 py-2 bg-saffron text-white rounded-lg text-sm"
+          >
+            Go Back
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 interface ProductManagementProps {
   onClose?: () => void;
@@ -49,13 +79,19 @@ export default function ProductManagement({ onClose, onBack }: ProductManagement
 
   if (showForm) {
     return (
-      <ProductForm
-        product={editingProduct}
-        onClose={() => {
-          setShowForm(false);
-          setEditingProduct(null);
-        }}
-      />
+      <div className="min-h-screen bg-cream">
+        <div className="max-w-4xl mx-auto px-4 py-6">
+          <ProductFormErrorBoundary onReset={() => { setShowForm(false); setEditingProduct(null); }}>
+            <ProductForm
+              product={editingProduct}
+              onClose={() => {
+                setShowForm(false);
+                setEditingProduct(null);
+              }}
+            />
+          </ProductFormErrorBoundary>
+        </div>
+      </div>
     );
   }
 
@@ -72,6 +108,7 @@ export default function ProductManagement({ onClose, onBack }: ProductManagement
             Product Management
           </h1>
           <button
+            type="button"
             onClick={() => {
               setEditingProduct(null);
               setShowForm(true);
@@ -122,7 +159,7 @@ export default function ProductManagement({ onClose, onBack }: ProductManagement
                   alt={product.name}
                   className="w-full h-32 object-cover rounded-lg mb-3"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/assets/generated/store-logo.dim_256x256.png';
+                    (e.target as HTMLImageElement).src = '/assets/generated/vk-logo-transparent.dim_200x200.png';
                   }}
                 />
                 <h3 className="font-semibold text-deep-green font-poppins text-sm mb-1 truncate">
@@ -135,6 +172,7 @@ export default function ProductManagement({ onClose, onBack }: ProductManagement
                 {/* Stock Control */}
                 <div className="flex items-center gap-2 mb-3">
                   <button
+                    type="button"
                     onClick={() => {
                       const current = editingStock[product.id] !== undefined
                         ? Number(editingStock[product.id])
@@ -157,6 +195,7 @@ export default function ProductManagement({ onClose, onBack }: ProductManagement
                     className="w-16 text-center text-sm border border-deep-green/20 rounded py-0.5 focus:outline-none focus:ring-1 focus:ring-saffron/30"
                   />
                   <button
+                    type="button"
                     onClick={() => {
                       const current = editingStock[product.id] !== undefined
                         ? Number(editingStock[product.id])
@@ -172,6 +211,7 @@ export default function ProductManagement({ onClose, onBack }: ProductManagement
                   </button>
                   {editingStock[product.id] !== undefined && (
                     <button
+                      type="button"
                       onClick={() => handleStockSave(product.id)}
                       disabled={savingStock[product.id]}
                       className="text-xs bg-deep-green text-cream px-2 py-0.5 rounded hover:bg-deep-green/90 disabled:opacity-60 transition-colors flex items-center gap-1"
@@ -199,6 +239,7 @@ export default function ProductManagement({ onClose, onBack }: ProductManagement
                 {/* Actions */}
                 <div className="flex gap-2">
                   <button
+                    type="button"
                     onClick={() => {
                       setEditingProduct(product);
                       setShowForm(true);
@@ -209,6 +250,7 @@ export default function ProductManagement({ onClose, onBack }: ProductManagement
                     Edit
                   </button>
                   <button
+                    type="button"
                     onClick={() => deleteProduct.mutate(product.id)}
                     disabled={deleteProduct.isPending}
                     className="flex-1 flex items-center justify-center gap-1 text-xs text-red-500 border border-red-200 rounded-lg py-1.5 hover:bg-red-50 transition-colors disabled:opacity-60"

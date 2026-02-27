@@ -4,15 +4,14 @@ import { useGetOrdersForDeliveryPartner, useGetEarningsForDeliveryPartner } from
 import { OrderStatus } from '../../backend';
 
 interface EarningsDashboardProps {
-  partnerId?: string;
   onBack?: () => void;
 }
 
 const PER_DELIVERY_RATE = 50;
 
-export default function EarningsDashboard({ partnerId, onBack }: EarningsDashboardProps) {
-  const { data: orders, isLoading: ordersLoading } = useGetOrdersForDeliveryPartner(partnerId);
-  const { data: totalEarningsRaw, isLoading: earningsLoading } = useGetEarningsForDeliveryPartner(partnerId);
+export default function EarningsDashboard({ onBack }: EarningsDashboardProps) {
+  const { data: orders, isLoading: ordersLoading } = useGetOrdersForDeliveryPartner();
+  const { data: totalEarningsRaw, isLoading: earningsLoading } = useGetEarningsForDeliveryPartner(undefined);
 
   const isLoading = ordersLoading || earningsLoading;
 

@@ -5,16 +5,14 @@ import { OrderStatus } from '../../backend';
 
 interface DeliveryPartnerHomeProps {
   onNavigate: (page: string) => void;
-  partnerName?: string;
-  partnerId?: string;
   onBack?: () => void;
 }
 
 const PER_DELIVERY_RATE = 50;
 
-export default function DeliveryPartnerHome({ onNavigate, partnerName, partnerId, onBack }: DeliveryPartnerHomeProps) {
-  const { data: orders, isLoading: ordersLoading } = useGetOrdersForDeliveryPartner(partnerId);
-  const { data: totalEarningsRaw, isLoading: earningsLoading } = useGetEarningsForDeliveryPartner(partnerId);
+export default function DeliveryPartnerHome({ onNavigate, onBack }: DeliveryPartnerHomeProps) {
+  const { data: orders, isLoading: ordersLoading } = useGetOrdersForDeliveryPartner();
+  const { data: totalEarningsRaw, isLoading: earningsLoading } = useGetEarningsForDeliveryPartner(undefined);
 
   const activeOrders = (orders || []).filter((o) => o.status !== OrderStatus.delivered);
   const completedOrders = (orders || []).filter((o) => o.status === OrderStatus.delivered);
@@ -39,7 +37,7 @@ export default function DeliveryPartnerHome({ onNavigate, partnerName, partnerId
           <div className="absolute inset-0 bg-gradient-to-r from-deep-green/80 to-transparent flex items-center px-8">
             <div>
               <h1 className="text-2xl md:text-3xl font-bold text-cream font-poppins mb-1">
-                Welcome{partnerName ? `, ${partnerName}` : ''}!
+                Welcome, Delivery Partner!
               </h1>
               <p className="text-cream/80 text-sm">Ready to deliver today?</p>
             </div>
@@ -84,6 +82,7 @@ export default function DeliveryPartnerHome({ onNavigate, partnerName, partnerId
         {/* Navigation Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
+            type="button"
             onClick={() => onNavigate('dashboard')}
             className="bg-white rounded-xl shadow-card p-5 border border-deep-green/10 hover:border-saffron/30 hover:shadow-md transition-all text-left flex items-center gap-4"
           >
@@ -102,6 +101,7 @@ export default function DeliveryPartnerHome({ onNavigate, partnerName, partnerId
           </button>
 
           <button
+            type="button"
             onClick={() => onNavigate('earnings')}
             className="bg-white rounded-xl shadow-card p-5 border border-deep-green/10 hover:border-saffron/30 hover:shadow-md transition-all text-left flex items-center gap-4"
           >

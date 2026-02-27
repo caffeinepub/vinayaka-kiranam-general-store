@@ -3,8 +3,8 @@ import { Loader2, AlertCircle, MapPin, Navigation } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { CartItem } from "../../context/CartContext";
 import { usePlaceOrder } from "../../hooks/useQueries";
-import { useActor } from "../../hooks/useActor";
 import BackButton from "../common/BackButton";
+import { saveOrderDetails } from "../../utils/orderStorage";
 
 const SERVICE_FEE = 20;
 
@@ -18,7 +18,6 @@ interface CheckoutProps {
 
 export default function Checkout({ onOrderConfirmed, onBack }: CheckoutProps) {
   const { items, subtotal, clearCart } = useCart();
-  const { actor } = useActor();
   const placeOrderMutation = usePlaceOrder();
 
   const [name, setName] = useState("");
@@ -98,31 +97,30 @@ export default function Checkout({ onOrderConfirmed, onBack }: CheckoutProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    if (!actor) {
-      setSubmitError("Unable to connect to the store. Please try again.");
-      return;
-    }
 
     setSubmitError(null);
 
     try {
-      let deliveryPartnerId = DEFAULT_DELIVERY_PARTNER_ID;
-      try {
-        const partners = await actor.getDeliveryPartners();
-        const available = partners.filter((p) => p.available);
-        if (available.length > 0) {
-          deliveryPartnerId = available[0].id;
-        } else if (partners.length > 0) {
-          deliveryPartnerId = partners[0].id;
-        }
-      } catch {
-        // If fetching partners fails, use default ID
-      }
-
       const itemsSnapshot = [...items];
       const orderId = await placeOrderMutation.mutateAsync({
-        deliveryPartnerId,
+        deliveryPartnerId: DEFAULT_DELIVERY_PARTNER_ID,
         amount: BigInt(grandTotal),
+      });
+
+      // Persist order details (items, customer info, address) to localStorage
+      // so the Store Manager and Delivery Partner can read them
+      saveOrderDetails({
+        orderId,
+        items: itemsSnapshot.map(({ product, quantity }) => ({
+          productId: product.id,
+          name: product.name,
+          quantity,
+          price: Number(product.priceAmount),
+        })),
+        customerName: name.trim(),
+        phone: phone.trim(),
+        address: address.trim(),
+        placedAt: new Date().toISOString(),
       });
 
       clearCart();
@@ -130,17 +128,7 @@ export default function Checkout({ onOrderConfirmed, onBack }: CheckoutProps) {
     } catch (err: unknown) {
       const message =
         err instanceof Error ? err.message : "Failed to place order. Please try again.";
-      if (message.includes("Unauthorized") || message.includes("Only registered")) {
-        setSubmitError(
-          "Order placement requires store authentication. Please contact the store manager."
-        );
-      } else if (message.includes("Invalid delivery partner")) {
-        setSubmitError(
-          "No delivery partner is available right now. Please try again later."
-        );
-      } else {
-        setSubmitError(message);
-      }
+      setSubmitError(message);
     }
   };
 

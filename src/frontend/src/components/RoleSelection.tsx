@@ -12,13 +12,13 @@ export default function RoleSelection({
   onSelectDelivery,
 }: RoleSelectionProps) {
   return (
-    <div className="min-h-screen bg-cream-50 flex flex-col">
+    <div className="min-h-screen bg-saffron-50 flex flex-col">
       {/* Header */}
       <header className="bg-deep-green text-cream-50 py-4 px-6 flex items-center gap-3 shadow-md">
         <img
-          src="/assets/generated/store-logo.dim_256x256.png"
+          src="/assets/generated/vk-logo-transparent.dim_200x200.png"
           alt="Store Logo"
-          className="w-10 h-10 rounded-full object-cover"
+          className="w-10 h-10 object-contain"
         />
         <div>
           <h1 className="font-poppins font-bold text-xl text-saffron-300">
@@ -31,7 +31,7 @@ export default function RoleSelection({
       {/* Hero */}
       <div className="relative">
         <img
-          src="/assets/generated/hero-banner.dim_1200x400.png"
+          src="/assets/generated/vk-store-banner.dim_800x300.jpg"
           alt="Store Banner"
           className="w-full h-40 sm:h-56 object-cover"
         />

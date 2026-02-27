@@ -1,5 +1,6 @@
 import { ShoppingBag, Search, Tag } from "lucide-react";
 import BackButton from "../common/BackButton";
+import { useStoreSettings } from "../../context/StoreSettingsContext";
 
 interface CustomerHomeProps {
   onBrowseCategories: () => void;
@@ -11,6 +12,7 @@ export default function CustomerHome({
   onBrowseCategories,
   onBack,
 }: CustomerHomeProps) {
+  const { bannerUrl } = useStoreSettings();
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
       {/* Back Button */}
@@ -23,9 +25,10 @@ export default function CustomerHome({
       {/* Hero Banner */}
       <div className="relative rounded-2xl overflow-hidden mb-8 shadow-card">
         <img
-          src="/assets/generated/hero-grocery.dim_1200x400.png"
+          src={bannerUrl}
           alt="Fresh Groceries"
           className="w-full h-48 sm:h-64 object-cover"
+          onError={(e) => { (e.target as HTMLImageElement).src = '/assets/generated/hero-grocery.dim_1200x400.png'; }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-deep-green/80 to-transparent flex items-center px-8">
           <div>

@@ -56,7 +56,7 @@ export default function CustomerApp({ onBack }: CustomerAppProps) {
   };
 
   return (
-    <div className="min-h-screen bg-cream-50 flex flex-col">
+    <div className="min-h-screen bg-saffron-50 flex flex-col">
       <CustomerHeader
         cartCount={totalItems}
         onCartClick={() => setView("cart")}

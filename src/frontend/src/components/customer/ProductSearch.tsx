@@ -3,6 +3,7 @@ import { useProducts } from "../../hooks/useQueries";
 import { Product } from "../../backend";
 import { useCart } from "../../context/CartContext";
 import MiniProductCard from "./MiniProductCard";
+import { SEED_PRODUCTS } from "../../data/seedProducts";
 
 interface ProductSearchProps {
   query: string;
@@ -14,8 +15,11 @@ export default function ProductSearch({
   query,
   onQueryChange,
 }: ProductSearchProps) {
-  const { data: products = [], isLoading } = useProducts();
+  const { data: backendProducts = [], isLoading } = useProducts();
   const { addToCart, items, updateQuantity, removeFromCart } = useCart();
+
+  // Merge backend products with seed products for search
+  const products = [...backendProducts, ...SEED_PRODUCTS];
 
   const filtered =
     query.trim().length > 0
@@ -37,6 +41,7 @@ export default function ProductSearch({
         />
         {query && (
           <button
+            type="button"
             onClick={() => onQueryChange("")}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
           >

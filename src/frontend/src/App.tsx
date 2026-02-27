@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { CartProvider } from "./context/CartContext";
+import { StoreSettingsProvider } from "./context/StoreSettingsContext";
 import RoleSelection from "./components/RoleSelection";
 import CustomerApp from "./components/customer/CustomerApp";
 import AdminApp from "./components/admin/AdminApp";
@@ -42,9 +43,11 @@ function AppContent() {
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <CartProvider>
-        <AppContent />
-      </CartProvider>
+      <StoreSettingsProvider>
+        <CartProvider>
+          <AppContent />
+        </CartProvider>
+      </StoreSettingsProvider>
     </QueryClientProvider>
   );
 }

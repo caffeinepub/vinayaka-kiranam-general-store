@@ -378,22 +378,17 @@ export function useAddDeliveryPartner() {
   });
 }
 
-export function useGetOrdersForDeliveryPartner(partnerId: string | undefined) {
+export function useGetOrdersForDeliveryPartner(_partnerId?: string) {
   const { actor, isFetching } = useActor();
   return useQuery<Order[]>({
-    queryKey: ["ordersForPartner", partnerId],
+    queryKey: ["ordersForPartner"],
     queryFn: async () => {
       if (!actor) return [];
-      // If partnerId is available, filter by partner; otherwise show all orders
-      const allOrders = await actor.getAllOrders();
-      if (partnerId) {
-        return allOrders.filter((o) => o.deliveryPartnerId === partnerId);
-      }
-      // Show all non-delivered orders so delivery partners can pick them up
-      return allOrders;
+      // Always return ALL orders so delivery partners can see and manage every order
+      return actor.getAllOrders();
     },
     enabled: !!actor && !isFetching,
-    refetchInterval: 15000, // Poll every 15s for new orders
+    refetchInterval: 10000, // Poll every 10s for new orders
   });
 }
 

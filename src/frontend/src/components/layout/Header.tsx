@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useInternetIdentity } from '../../hooks/useInternetIdentity';
 import { useQueryClient } from '@tanstack/react-query';
 import { useGetCallerUserProfile } from '../../hooks/useQueries';
+import { useStoreSettings } from '../../context/StoreSettingsContext';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -37,6 +38,7 @@ export default function Header({ currentPage = '', onNavigate, isStoreManager = 
 
   const isAuthenticated = !!identity;
   const isDeliveryPartner = userProfile?.role === 'delivery_partner';
+  const { logoUrl } = useStoreSettings();
 
   const handleLogout = async () => {
     await clear();
@@ -73,9 +75,10 @@ export default function Header({ currentPage = '', onNavigate, isStoreManager = 
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           >
             <img
-              src="/assets/generated/store-logo.dim_256x256.png"
+              src={logoUrl}
               alt="Vinayaka Kiranam"
-              className="w-9 h-9 rounded-lg object-cover"
+              className="w-9 h-9 object-contain"
+              onError={(e) => { (e.target as HTMLImageElement).src = '/assets/generated/vk-logo-transparent.dim_200x200.png'; }}
             />
             <div className="hidden sm:block">
               <p className="text-sm font-bold text-foreground leading-tight">Vinayaka Kiranam</p>

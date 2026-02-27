@@ -1,7 +1,4 @@
 import { useState } from "react";
-import { useInternetIdentity } from "../../hooks/useInternetIdentity";
-import { useQueryClient } from "@tanstack/react-query";
-import LoginPage from "../auth/LoginPage";
 import AdminDashboard from "./AdminDashboard";
 import ProductManagement from "./ProductManagement";
 import OrderManagement from "./OrderManagement";
@@ -9,7 +6,6 @@ import Analytics from "./Analytics";
 import AppSettings from "./AppSettings";
 
 type AdminView =
-  | "login"
   | "dashboard"
   | "products"
   | "orders"
@@ -21,28 +17,7 @@ interface AdminAppProps {
 }
 
 export default function AdminApp({ onBack }: AdminAppProps) {
-  const { identity, clear } = useInternetIdentity();
-  const queryClient = useQueryClient();
-  const [view, setView] = useState<AdminView>("login");
-
-  const isAuthenticated = !!identity;
-
-  const handleLogout = async () => {
-    await clear();
-    queryClient.clear();
-    setView("login");
-    onBack();
-  };
-
-  if (!isAuthenticated || view === "login") {
-    return (
-      <LoginPage
-        role="store-manager"
-        onLoginSuccess={() => setView("dashboard")}
-        onBack={onBack}
-      />
-    );
-  }
+  const [view, setView] = useState<AdminView>("dashboard");
 
   const navItems: { id: AdminView; label: string }[] = [
     { id: "dashboard", label: "Dashboard" },
@@ -59,9 +34,9 @@ export default function AdminApp({ onBack }: AdminAppProps) {
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img
-              src="/assets/generated/store-logo.dim_256x256.png"
+              src="/assets/generated/vk-logo-transparent.dim_200x200.png"
               alt="Store Logo"
-              className="w-9 h-9 rounded-full object-cover border-2 border-saffron"
+              className="w-9 h-9 object-contain"
             />
             <div>
               <span className="font-bold text-lg tracking-tight font-poppins">Vinayaka Kiranam</span>
@@ -87,10 +62,10 @@ export default function AdminApp({ onBack }: AdminAppProps) {
             ))}
             <button
               type="button"
-              onClick={handleLogout}
+              onClick={onBack}
               className="px-4 py-2 rounded-lg text-sm font-medium text-green-100 hover:bg-red-700 hover:text-white transition-colors ml-2"
             >
-              Logout
+              ← Back
             </button>
           </nav>
         </div>
@@ -110,6 +85,13 @@ export default function AdminApp({ onBack }: AdminAppProps) {
               {item.label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={onBack}
+            className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-green-100 hover:bg-red-700 transition-colors"
+          >
+            ← Back
+          </button>
         </div>
       </header>
 
