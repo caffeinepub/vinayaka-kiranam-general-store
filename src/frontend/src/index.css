@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand: Saffron / Deep Green / Cream */
+    --background: oklch(0.98 0.01 90);
+    --foreground: oklch(0.18 0.02 150);
+
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.18 0.02 150);
+
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.18 0.02 150);
+
+    /* Saffron / Amber primary */
+    --primary: oklch(0.72 0.18 60);
+    --primary-foreground: oklch(1 0 0);
+
+    /* Deep green secondary */
+    --secondary: oklch(0.32 0.1 155);
+    --secondary-foreground: oklch(0.98 0.01 90);
+
+    --muted: oklch(0.94 0.02 90);
+    --muted-foreground: oklch(0.52 0.04 90);
+
+    --accent: oklch(0.88 0.08 80);
+    --accent-foreground: oklch(0.25 0.08 155);
+
+    --destructive: oklch(0.58 0.22 25);
+    --destructive-foreground: oklch(1 0 0);
+
+    --border: oklch(0.88 0.02 90);
+    --input: oklch(0.88 0.02 90);
+    --ring: oklch(0.72 0.18 60);
+
+    --radius: 0.75rem;
+
+    /* Custom brand tokens */
+    --saffron: oklch(0.72 0.18 60);
+    --deep-green: oklch(0.32 0.1 155);
+    --cream: oklch(0.97 0.02 90);
+    --gold: oklch(0.78 0.16 75);
+  }
+
+  .dark {
+    --background: oklch(0.14 0.02 155);
+    --foreground: oklch(0.95 0.01 90);
+
+    --card: oklch(0.18 0.03 155);
+    --card-foreground: oklch(0.95 0.01 90);
+
+    --popover: oklch(0.18 0.03 155);
+    --popover-foreground: oklch(0.95 0.01 90);
+
+    --primary: oklch(0.72 0.18 60);
+    --primary-foreground: oklch(0.14 0.02 155);
+
+    --secondary: oklch(0.28 0.08 155);
+    --secondary-foreground: oklch(0.95 0.01 90);
+
+    --muted: oklch(0.22 0.03 155);
+    --muted-foreground: oklch(0.65 0.04 90);
+
+    --accent: oklch(0.28 0.08 155);
+    --accent-foreground: oklch(0.95 0.01 90);
+
+    --destructive: oklch(0.58 0.22 25);
+    --destructive-foreground: oklch(1 0 0);
+
+    --border: oklch(0.28 0.04 155);
+    --input: oklch(0.28 0.04 155);
+    --ring: oklch(0.72 0.18 60);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .bg-cream {
+    background-color: oklch(0.97 0.02 90);
+  }
+
+  .text-saffron {
+    color: oklch(0.72 0.18 60);
+  }
+
+  .bg-saffron {
+    background-color: oklch(0.72 0.18 60);
+  }
+
+  .border-saffron {
+    border-color: oklch(0.72 0.18 60);
+  }
+
+  .text-deep-green {
+    color: oklch(0.32 0.1 155);
+  }
+
+  .bg-deep-green {
+    background-color: oklch(0.32 0.1 155);
+  }
+
+  .border-deep-green {
+    border-color: oklch(0.32 0.1 155);
+  }
+
+  .focus\:border-saffron:focus {
+    border-color: oklch(0.72 0.18 60);
+  }
+
+  .hover\:bg-green-800:hover {
+    background-color: oklch(0.28 0.1 155);
+  }
+
+  .card-metric {
+    @apply rounded-xl border-2 p-5 shadow-sm hover:shadow-md transition-shadow;
+  }
+}
